@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Supply Chain Logistics Analyst Dashboard Coaching | Arvind Bhadrwaj</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="1:1 coaching and training for supply chain and logistics analysts on dashboards, Power BI, Excel, and KPI reporting."
+  />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1220;
+      --card: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-2: #22c55e;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2937;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.7);
+      --radius-xl: 22px;
+      --radius-full: 999px;
+      --transition: 220ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      background: radial-gradient(circle at top, #0b1120 0, #020617 40%, #000 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 4rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.92), transparent);
+      border-bottom: 1px solid rgba(31, 41, 55, 0.7);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* LOGO AREA */
+    .logo-wrapper {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 0%, #38bdf8, #0f172a 55%, #000 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.4);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #e0f2fe;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      padding-bottom: 0.15rem;
+      border-bottom: 1px solid transparent;
+      transition: color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: #e5e7eb;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-nav {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      font-size: 0.85rem;
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.95));
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition),
+        box-shadow var(--transition);
+    }
+
+    .btn-nav:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.9);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 2.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+    }
+
+    .eyebrow span {
+      color: var(--text-muted);
+    }
+
+    .hero h2 {
+      font-size: clamp(2rem, 3.1vw, 2.6rem);
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h2 span.highlight {
+      background: linear-gradient(to right, #38bdf8, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.8);
+      color: #cbd5f5;
+    }
+
+    .badge-accent {
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      background: var(--accent-soft);
+      color: #e0f2fe;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      border: none;
+      outline: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      background: linear-gradient(to right, #38bdf8, #22c55e);
+      color: #020617;
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(34, 197, 94, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      filter: brightness(1.05);
+      box-shadow: 0 22px 50px rgba(34, 197, 94, 0.65);
+    }
+
+    .btn-ghost {
+      padding: 0.7rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      font-size: 0.88rem;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition),
+        box-shadow var(--transition);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: rgba(15, 23, 42, 1);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* HERO RIGHT: PHOTO + CARD */
+    .hero-right {
+      position: relative;
+    }
+
+    .profile-card {
+      position: relative;
+      background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.98));
+      border-radius: 28px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      overflow: hidden;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* PHOTO AREA */
+    .photo-wrapper {
+      width: 82px;
+      height: 82px;
+      border-radius: 26px;
+      padding: 3px;
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+    }
+
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 0.5rem;
+    }
+
+    /* Replace this with your actual photo:
+       <img src="your-photo.jpg" alt="Arvind Bhadrwaj" /> */
+    .profile-info h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .profile-info p {
+      font-size: 0.8rem;
+      color: #d1d5db;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .profile-tag {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .profile-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .metric {
+      padding: 0.6rem 0.7rem;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .metric-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .profile-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .profile-footer span strong {
+      color: #e5e7eb;
+    }
+
+    .status-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      color: #bbf7d0;
+      font-size: 0.7rem;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 4rem;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 36rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: linear-gradient(to bottom right, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.96));
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 1.3rem 1.4rem;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.85);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .chip {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
+    /* Sample dashboard preview */
+    .dashboard-preview {
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.4), rgba(15, 23, 42, 0.98));
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .dash-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .dash-filters {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    .dash-body {
+      display: grid;
+      grid-template-columns: 2fr 1.3fr;
+      gap: 0.9rem;
+      align-items: flex-start;
+    }
+
+    .bar-chart {
+      height: 150px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 0.8rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .kpi-stack {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .kpi-card {
+      padding: 0.6rem 0.7rem;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.76rem;
+    }
+
+    .kpi-label {
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .kpi-trend {
+      font-size: 0.72rem;
+      color: #4ade80;
+    }
+
+    /* Testimonials & contact */
+    .testimonial {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      border-left: 2px solid rgba(148, 163, 184, 0.8);
+      padding-left: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .testimonial span {
+      display: block;
+      margin-top: 0.4rem;
+      font-size: 0.76rem;
+      color: #e5e7eb;
+    }
+
+    .contact-card form {
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 0.4rem;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    input,
+    textarea {
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      border-radius: 12px;
+      padding: 0.5rem 0.6rem;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.6);
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 1.3rem 1.5rem 1.8rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    footer a {
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding-inline: 1rem;
+      }
+
+      .hero {
+        padding-top: 1.8rem;
+      }
+
+      .profile-card {
+        padding: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER WITH LOGO AREA -->
+    <header>
+      <nav class="nav">
+        <a href="#top" class="brand">
+          <div class="logo-wrapper">
+            <!-- LOGO AREA: replace text with your logo image if you have one
+                 Example: <img src="logo.png" alt="AB Coaching Logo" /> -->
+            <span class="logo-text">AB</span>
+          </div>
+          <div class="brand-text">
+            <h1>Supply Chain Analytics Coaching</h1>
+            <span>By Arvind Bhadrwaj</span>
+          </div>
+        </a>
+        <div class="nav-links">
+          <a href="#program">Program</a>
+          <a href="#dashboard">Dashboard Skills</a>
+          <a href="#testimonials">Results</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a href="#contact" class="btn-nav">
+          Book a call →
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <div class="container">
+        <!-- HERO SECTION -->
+        <section class="hero">
+          <div class="hero-left">
+            <div class="eyebrow">
+              1:1 Coaching for Analysts
+              <span>Supply Chain • Logistics • Dashboards</span>
+            </div>
+            <h2>
+              Become a <span class="highlight">Supply Chain & Logistics Analyst</span>
+              who builds dashboards leaders trust.
+            </h2>
+            <p class="hero-sub">
+              I help supply chain and logistics professionals move beyond basic reporting into
+              <strong>analytics-driven decision making</strong> using Excel, Power BI, SAP data and KPI dashboards
+              tailored to real industry workflows.
+            </p>
+
+            <div class="hero-badges">
+              <span class="badge-accent">10+ years in global logistics</span>
+              <span class="badge">SAP MM/SD • Power BI • Advanced Excel</span>
+              <span class="badge">Chemicals • FMCG • International Trade</span>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn-primary">
+                Apply for 1:1 Coaching
+                <span>→</span>
+              </a>
+              <a href="#program" class="btn-ghost">
+                View coaching roadmap
+              </a>
+            </div>
+            <p class="hero-note">Ideal for 1–6 years experience in supply chain, logistics, or operations.</p>
+          </div>
+
+          <!-- HERO RIGHT: COACH CARD WITH PHOTO AREA -->
+          <div class="hero-right">
+            <div class="profile-card">
+              <div class="profile-header">
+                <div class="photo-wrapper">
+                  <div class="photo-inner">
+                    <!-- PHOTO AREA:
+                         Replace this whole div with your own photo, like:
+                         <img src="arvind-photo.jpg" alt="Arvind Bhadrwaj - Supply Chain Analytics Coach" />
+                    -->
+                    Your photo here<br /> (Arvind<br /> Bhadrwaj)
+                  </div>
+                </div>
+                <div class="profile-info">
+                  <h3>Arvind Bhadrwaj</h3>
+                  <p>Supply Chain & Logistics Analytics Coach</p>
+                  <div class="profile-tags">
+                    <span class="profile-tag">Global Logistics</span>
+                    <span class="profile-tag">Dashboard Design</span>
+                    <span class="profile-tag">KPI Storytelling</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="profile-metrics">
+                <div class="metric">
+                  <div class="metric-label">Experience</div>
+                  <div class="metric-value">10+ yrs</div>
+                  <div class="metric-label">Logistics & Supply Chain</div>
+                </div>
+                <div class="metric">
+                  <div class="metric-label">Regions</div>
+                  <div class="metric-value">India, APAC</div>
+                  <div class="metric-label">Chemicals & FMCG</div>
+                </div>
+                <div class="metric">
+                  <div class="metric-label">Tools</div>
+                  <div class="metric-value">SAP, BI</div>
+                  <div class="metric-label">Excel, SQL</div>
+                </div>
+              </div>
+
+              <div class="profile-footer">
+                <span>
+                  <strong>Outcome-focused coaching</strong><br />
+                  Design dashboards from real supply chain flows, not theory.
+                </span>
+                <span class="status-pill">Accepting new mentees</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROGRAM SECTION -->
+        <section id="program">
+          <div class="section-label">Coaching Program</div>
+          <h3 class="section-title">From “Excel operator” to trusted logistics analyst.</h3>
+          <p class="section-subtitle">
+            This coaching is built around the actual skills you use every day: SAP data extraction, shipment & inventory
+            visibility, EXIM workflows, and management-ready dashboarding. We work on your real datasets whenever
+            possible.
+          </p>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Module 1 — Data Foundations for Supply Chain</h3>
+              <p>
+                Clean and structure logistics data from SAP / TMS / WMS to make it dashboard-ready. Learn how to
+                structure tables for freight, orders, inventory and service levels.
+              </p>
+              <div class="chip-row">
+                <span class="chip">SAP → Excel / Power BI</span>
+                <span class="chip">Data cleaning & validation</span>
+                <span class="chip">Open vs closed orders</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Module 2 — Building Analyst Dashboards</h3>
+              <p>
+                Design dashboards that track OTIF, lead time, lane-wise freight, demurrage, and inventory health. Focus
+                on layouts and visuals that managers can understand in 30 seconds.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Power BI / Excel dashboards</span>
+                <span class="chip">Logistics KPIs</span>
+                <span class="chip">Storytelling with data</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Module 3 — Automation & Reporting Rhythm</h3>
+              <p>
+                Standardize weekly and monthly reports so that you spend less time copy-pasting and more time analyzing
+                trends and root causes.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Templates & macros</span>
+                <span class="chip">Refreshable views</span>
+                <span class="chip">Email-ready summaries</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Module 4 — Career & Interview Prep</h3>
+              <p>
+                Position yourself as a Supply Chain / Logistics Analyst, not just a coordinator: portfolio dashboards,
+                resume alignment, and interview case-study preparation.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Portfolio dashboards</span>
+                <span class="chip">Resume / LinkedIn</span>
+                <span class="chip">Mock interviews</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD SKILLS SECTION -->
+        <section id="dashboard">
+          <div class="section-label">Dashboard Skills</div>
+          <h3 class="section-title">What your Supply Chain Logistics Analyst dashboard can show.</h3>
+          <p class="section-subtitle">
+            You’ll learn how to build dashboards that give leaders a live view of shipments, inventory, costs and
+            service — without needing to ask you for manual updates every day.
+          </p>
+
+          <div class="grid-2">
+            <div class="dashboard-preview">
+              <div class="dash-header">
+                <div class="dash-title">Logistics Performance Overview</div>
+                <div class="dash-filters">
+                  <span class="pill">Region: APAC</span>
+                  <span class="pill">Mode: Road</span>
+                  <span class="pill">Period: This Month</span>
+                </div>
+              </div>
+              <div class="dash-body">
+                <div class="bar-chart">
+                  (Sample chart area)<br /><br />
+                  • OTIF by lane<br />
+                  • Lead time vs target<br />
+                  • Freight cost per ton/km<br />
+                  • Demurrage hours trend
+                </div>
+                <div class="kpi-stack">
+                  <div class="kpi-card">
+                    <div class="kpi-label">On-Time Delivery (OTIF)</div>
+                    <div class="kpi-value">96.4%</div>
+                    <div class="kpi-trend">▲ +3.1% vs last month</div>
+                  </div>
+                  <div class="kpi-card">
+                    <div class="kpi-label">Average Clearance Time</div>
+                    <div class="kpi-value">18.6 hrs</div>
+                    <div class="kpi-trend">▼ −4.2 hrs vs baseline</div>
+                  </div>
+                  <div class="kpi-card">
+                    <div class="kpi-label">Freight Cost per Shipment</div>
+                    <div class="kpi-value">₹ 7,850</div>
+                    <div class="kpi-trend">▼ −12% due to vendor negotiation</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Tech stack we work with</h3>
+              <p>
+                We use tools that are common in logistics and supply chain roles so your skills transfer directly into
+                your job:
+              </p>
+              <ul style="padding-left: 1.1rem; font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.7rem">
+                <li>Excel: pivots, formulas, dynamic dashboards, templates</li>
+                <li>Power BI: data models, relationships, visuals, measures</li>
+                <li>SAP MM/SD: pulling and structuring logistics data</li>
+                <li>Basic SQL concepts for querying operational data</li>
+              </ul>
+              <p>
+                You’ll leave with 2–3 portfolio-ready dashboards that you can show to hiring managers or your current
+                leadership team.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TESTIMONIALS & CONTACT -->
+        <section id="testimonials">
+          <div class="section-label">Results & Contact</div>
+          <h3 class="section-title">How coaching helps professionals like you.</h3>
+          <p class="section-subtitle">
+            Whether you’re in operations, logistics coordination, or a junior analyst role, the goal is simple: turn you
+            into the person leadership trusts for <strong>clear, reliable supply chain visibility</strong>.
+          </p>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>What professionals gain</h3>
+
+              <div class="testimonial">
+                “I moved from just sending reports to leading the monthly logistics review. My dashboards now drive the
+                discussion rather than just supporting it.”
+                <span>— Operations Executive, Chemicals</span>
+              </div>
+
+              <div class="testimonial">
+                “With Arvind, I built a full shipment visibility dashboard using our SAP data. It helped me secure an
+                internal move into a supply chain analyst role.”
+                <span>— Logistics Coordinator, FMCG</span>
+              </div>
+
+              <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 0.9rem">
+                Coaching is conducted online via Zoom/Teams and can be aligned with your time zone (India / APAC / EU /
+                North America).
+              </p>
+            </div>
+
+            <div class="card contact-card" id="contact">
+              <h3>Apply for a free 20-minute fit call</h3>
+              <p>
+                Share a few details and I’ll get back to you with available slots. We’ll review your current role, your
+                goals, and whether this coaching is the right fit.
+              </p>
+              <form>
+                <div class="field-group">
+                  <label for="name">Full name</label>
+                  <input id="name" type="text" placeholder="Your name" />
+                </div>
+                <div class="field-group">
+                  <label for="email">Email</label>
+                  <input id="email" type="email" placeholder="you@example.com" />
+                </div>
+                <div class="field-group">
+                  <label for="experience">Current role & experience</label>
+                  <input
+                    id="experience"
+                    type="text"
+                    placeholder="e.g., Logistics Executive, 3 years in supply chain"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="message">What do you want to improve?</label>
+                  <textarea
+                    id="message"
+                    placeholder="Dashboards, analytics skills, career transition, interview prep, etc."
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="justify-content: center; width: 100%">
+                  Submit (demo only – connect via email/LinkedIn)
+                </button>
+                <p class="hero-note">
+                  You can also contact directly: <strong>arvindbhadrwaj360@email.com</strong> or via LinkedIn.
+                </p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Arvind Bhadrwaj • Supply Chain Logistics Analyst Dashboard Coaching.
+      Built with HTML & CSS. Connect on
+      <a href="https://www.linkedin.com/in/arvind-bhardwaj-a28aa528/" target="_blank" rel="noopener noreferrer"
+        >LinkedIn</a
+      >.
+    </footer>
+  </div>
+
+  <script>
+    // Update year automatically
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
